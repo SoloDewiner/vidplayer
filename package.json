@@ -1,0 +1,61 @@
+{
+  "name": "vidplayer",
+  "version": "0.6.19",
+  "description": "Modular video player: file, HLS and DASH, plugins and slots, load percent, buffered bar, hover preview.",
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "default": "./dist/react.js"
+    },
+    "./style.css": "./dist/vidplayer.css",
+    "./iife": "./dist/vidplayer.iife.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "dependencies": {
+    "mediabunny": "1.61.0"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/bundle.mjs",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "lint": "biome check ."
+  },
+  "peerDependencies": {
+    "dashjs": ">=4.7.0",
+    "hls.js": ">=1.5.0",
+    "react": ">=18"
+  },
+  "peerDependenciesMeta": {
+    "dashjs": {
+      "optional": true
+    },
+    "hls.js": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.5.15",
+    "@types/react": "19.3.0",
+    "dashjs": "4.7.4",
+    "esbuild": "0.25.5",
+    "hls.js": "1.6.15",
+    "react": "19.3.0",
+    "typescript": "7.0.2",
+    "vitest": "5.0.3"
+  }
+}
